@@ -1,13 +1,26 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 1. Import Tailwind v4 */
+@import "tailwindcss";
 
+/* 2. Pindahkan custom konfigurasi dari tailwind.config.js ke sini */
+@theme {
+  --color-custom-red: #ff0000;
+  --color-custom-dark: #000000;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+/* 3. Gunakan CSS standar untuk body agar lebih aman dari error linter */
 @layer base {
   body {
-    @apply bg-[#fcfcfc] text-black font-inter m-0 p-0;
+    background-color: #fcfcfc;
+    color: var(--color-custom-dark);
+    font-family: var(--font-inter);
+    margin: 0;
+    padding: 0;
   }
 }
 
+/* 4. Custom classes kamu yang lain */
 .hero-section {
   position: relative;
   background-image: url('./assets/hero.png');
@@ -20,7 +33,10 @@
 
 .hero-overlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: rgba(0, 0, 0, 0.65);
 }
 
